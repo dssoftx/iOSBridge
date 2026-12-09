@@ -1,4 +1,4 @@
-name: .NET Windows Build and Artifact
+name: Build Windows x86_64
 
 on:
   push:
