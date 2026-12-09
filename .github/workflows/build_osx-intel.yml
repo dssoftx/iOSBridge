@@ -1,4 +1,4 @@
-name: Build macOS
+name: Build macOS Intel
 
 # arm64-only. GitHub no longer offers Intel (macos-13) runners, so the x64 dmg
 # is built locally on the Intel dev machine:
@@ -42,8 +42,8 @@ jobs:
         run: npm ci
 
       # Compile the native stack (arm64) into build/native/mac/{bin,libs}.
-      - name: Build libimobiledevice stack (arm64)
-        run: bash scripts/build-deps_armmac.sh
+      - name: Build libimobiledevice stack (x86_64)
+        run: bash scripts/build-deps.sh
 
       - name: Generate icon.icns
         run: node scripts/gen-icons.js
@@ -51,10 +51,10 @@ jobs:
       # Pin electron-builder to arm64 so the dmg carries only matching binaries.
       # CSC_IDENTITY_AUTO_DISCOVERY=false skips code-signing with a nonexistent
       # certificate; the native binaries are ad-hoc signed inside the deps script.
-      - name: Package dmg (arm64)
+      - name: Package dmg (x86_64)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npx electron-builder --mac --arm64 --publish never
+        run: npx electron-builder --mac --x64 --publish never
 
       - name: Upload dmg
         uses: actions/upload-artifact@v4
