@@ -18,8 +18,8 @@ defaults:
 
 jobs:
   build:
-    runs-on: macos-14      # Apple Silicon -> arm64
-    name: arm64 (macos-14)
+    runs-on: macos-15      # Apple Silicon -> arm64
+    name: arm64 (macos-15)
 
     steps:
       - uses: actions/checkout@v4
