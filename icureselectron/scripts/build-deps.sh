@@ -94,7 +94,7 @@ echo "━━━ Collecting binaries ━━━━━━━━━━━━━━�
 BINARIES=(
   ideviceinfo idevice_id idevicediagnostics ideviceenterrecovery
   idevicebackup2 idevicepair iproxy irecovery ideviceactivation idevicerestore
-  ideviceinstaller
+  ideviceinstaller afcclient ideviceimagemounter
 )
 for b in "${BINARIES[@]}"; do
   if [[ -f "$STAGING/bin/$b" ]]; then

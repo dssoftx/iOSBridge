@@ -1,6 +1,6 @@
 {
   "name": "iosbridge",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "iOSBridge — iDevice toolkit",
   "homepage": "https://www.iosbridge.com",
   "author": "DsSoft",
@@ -23,31 +23,85 @@
       "target": "nsis",
       "icon": "assets/icon.ico",
       "extraResources": [
-        { "from": "C:\\iCures", "to": "iCures", "filter": ["**/*", "!Username.txt"] }
+        {
+          "from": "C:\\iCures",
+          "to": "iCures",
+          "filter": [
+            "**/*",
+            "!Username.txt"
+          ]
+        }
       ]
     },
     "nsis": {
       "include": "scripts/installer.nsh"
     },
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
       "icon": "assets/icon.icns",
       "category": "public.app-category.utilities",
       "extraResources": [
-        { "from": "build/native/mac/bin",   "to": "bin",   "filter": ["**/*"] },
-        { "from": "build/native/mac/libs",  "to": "libs",  "filter": ["**/*"] },
-        { "from": "build/native/mac/sshrd", "to": "sshrd", "filter": ["**/*"] }
+        {
+          "from": "build/native/mac/bin",
+          "to": "bin",
+          "filter": [
+            "**/*"
+          ]
+        },
+        {
+          "from": "build/native/mac/libs",
+          "to": "libs",
+          "filter": [
+            "**/*"
+          ]
+        },
+        {
+          "from": "build/native/mac/sshrd",
+          "to": "sshrd",
+          "filter": [
+            "**/*"
+          ]
+        }
       ]
     },
     "linux": {
-      "target": ["AppImage", "deb"],
+      "target": [
+        "AppImage",
+        "deb"
+      ],
       "icon": "assets/icon.png",
       "category": "Utility",
       "maintainer": "iOSBridge",
       "extraResources": [
-        { "from": "build/native/linux/bin",   "to": "bin",   "filter": ["**/*"] },
-        { "from": "build/native/linux/libs",  "to": "libs",  "filter": ["**/*"] },
-        { "from": "build/native/linux/sshrd", "to": "sshrd", "filter": ["**/*"] }
+        {
+          "from": "build/native/linux/bin",
+          "to": "bin",
+          "filter": [
+            "**/*"
+          ]
+        },
+        {
+          "from": "build/native/linux/libs",
+          "to": "libs",
+          "filter": [
+            "**/*"
+          ]
+        },
+        {
+          "from": "build/native/linux/sshrd",
+          "to": "sshrd",
+          "filter": [
+            "**/*"
+          ]
+        }
       ]
     }
   },
@@ -58,5 +112,9 @@
     "electron": "^29.0.0",
     "electron-builder": "^24.0.0",
     "sharp": "^0.33.0"
+  },
+  "allowScripts": {
+    "electron@29.4.6": true,
+    "sharp@0.33.5": true
   }
 }

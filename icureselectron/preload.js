@@ -64,6 +64,28 @@ contextBridge.exposeInMainWorld('app', {
   pickIpsw:   ()       => ipcRenderer.invoke('pick-ipsw'),
   pickFolder: ()       => ipcRenderer.invoke('pick-folder'),
   pickIpa:    ()       => ipcRenderer.invoke('pick-ipa'),
+  pickFile:   ()       => ipcRenderer.invoke('pick-file'),
+  pickDdi:    ()       => ipcRenderer.invoke('pick-ddi'),
+
+  // AFC (Files / Gallery)
+  afcList:     (opts) => ipcRenderer.invoke('afc-list', opts),
+  afcMkdir:    (opts) => ipcRenderer.invoke('afc-mkdir', opts),
+  afcRm:       (opts) => ipcRenderer.invoke('afc-rm', opts),
+  afcMv:       (opts) => ipcRenderer.invoke('afc-mv', opts),
+  afcDownload: (opts) => ipcRenderer.invoke('afc-download', opts),
+  afcUpload:   (opts) => ipcRenderer.invoke('afc-upload', opts),
+  afcThumbnail: (opts) => ipcRenderer.invoke('afc-thumbnail', opts),
+
+  // Developer Disk Image
+  ddiList:    (udid)  => ipcRenderer.invoke('ddi-list', udid),
+  ddiMount:   (opts)  => ipcRenderer.invoke('ddi-mount', opts),
+  ddiUnmount: (opts)  => ipcRenderer.invoke('ddi-unmount', opts),
+
+  // SSH Terminal
+  sshConnect:    (opts) => ipcRenderer.invoke('ssh-connect', opts),
+  sshSendInput:  (text) => ipcRenderer.invoke('ssh-send-input', text),
+  sshDisconnect: ()     => ipcRenderer.invoke('ssh-disconnect'),
+  onSshTermOutput: (cb) => { ipcRenderer.removeAllListeners('ssh-term-output'); ipcRenderer.on('ssh-term-output', (_, d) => cb(d)) },
 
   // App management
   listApps:     ()           => ipcRenderer.invoke('list-apps'),

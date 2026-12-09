@@ -9,25 +9,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #0e0e13;
-      --bg-card: rgba(28, 28, 36, 0.72);
-      --bg-card-h: rgba(36, 36, 46, 0.80);
-      --border: rgba(255, 255, 255, 0.10);
-      --border-s: rgba(255, 255, 255, 0.17);
-      --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.11);
-      --text-1: #F2F2F5;
-      --text-2: #A0A0AA;
-      --text-3: #606068;
-      --accent: #0A84FF;
-      --accent-dim: rgba(10, 132, 255, 0.18);
-      --accent-glow: rgba(10, 132, 255, 0.32);
-      --green: #34C759;
-      --green-dim: rgba(52, 199, 89, 0.15);
+      --bg-deep: #07080d;
+      --bg-card: #11141c;
+      --bg-card-h: #171a24;
+      --border: rgba(238, 240, 245, 0.08);
+      --border-s: rgba(238, 240, 245, 0.14);
+      --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --text-1: #eef0f5;
+      --text-2: #a3a9b8;
+      --text-3: #7a8296;
+      --accent: #eef0f5;
+      --accent-dim: rgba(163, 169, 184, 0.16);
+      --accent-glow: rgba(163, 169, 184, 0.4);
+      --blue: #0A84FF;
+      --green: #4CC38A;
+      --green-dim: rgba(76, 195, 138, 0.15);
       --orange: #FF9F0A;
-      --red: #FF453A;
-      --red-dim: rgba(255, 69, 58, 0.13);
+      --red: #E5484D;
+      --red-dim: rgba(229, 72, 77, 0.13);
       --sidebar-w: 212px;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --fast: 150ms;
       --mid: 300ms;
     }
@@ -56,13 +57,13 @@
       height: 100vh;
       display: flex;
       flex-direction: column;
-      background: rgba(12, 12, 18, 0.88);
-      backdrop-filter: saturate(200%) blur(48px);
-      -webkit-backdrop-filter: saturate(200%) blur(48px);
+      background: rgba(5, 6, 9, 0.94);
+      backdrop-filter: saturate(120%) blur(40px);
+      -webkit-backdrop-filter: saturate(120%) blur(40px);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.05), 0 40px 100px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     /* ── Titlebar ── */
@@ -150,10 +151,8 @@
     }
 
     .sb-label {
-      font-size: .6rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+      font-size: .6875rem;
+      font-weight: 600;
       color: var(--text-3);
       padding: 13px 8px 4px
     }
@@ -172,7 +171,7 @@
       font-weight: 500;
       color: var(--text-2);
       cursor: pointer;
-      transition: all var(--fast) var(--ease);
+      transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease), border-color var(--fast) var(--ease);
       border: 1px solid transparent;
       background: transparent;
       width: 100%;
@@ -228,19 +227,19 @@
       align-items: center;
       gap: 7px;
       padding: 5px 12px;
-      border-radius: 999px;
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       font-size: .75rem;
       font-weight: 500;
       color: var(--text-2);
-      transition: all var(--mid) var(--ease)
+      transition: color var(--mid) var(--ease), background-color var(--mid) var(--ease), border-color var(--mid) var(--ease)
     }
 
     .badge.ok {
       color: var(--text-1);
-      border-color: rgba(52, 199, 89, .28);
-      background: rgba(52, 199, 89, .07)
+      border-color: rgba(76, 195, 138, .28);
+      background: rgba(76, 195, 138, .07)
     }
 
     @keyframes pulse {
@@ -317,6 +316,61 @@
       gap: 8px
     }
 
+    /* ── Gallery (Files panel) ── */
+    #files-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 6px
+    }
+
+    .gallery-tile {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: border-color var(--fast)
+    }
+
+    .gallery-tile:hover {
+      border-color: var(--border-s)
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .gallery-tile svg {
+      color: var(--text-3);
+      flex-shrink: 0
+    }
+
+    .gallery-tile.is-dir {
+      gap: 6px
+    }
+
+    .gallery-tile.is-dir span {
+      font-size: .6875rem;
+      font-weight: 600;
+      color: var(--text-2);
+      padding: 0 8px;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%
+    }
+
     .qa-btn {
       display: flex;
       flex-direction: column;
@@ -366,10 +420,8 @@
 
     /* ── Section label ── */
     .slabel {
-      font-size: .6rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+      font-size: .6875rem;
+      font-weight: 600;
       color: var(--text-3);
       margin-bottom: 8px;
       margin-top: 22px
@@ -382,8 +434,6 @@
     /* ── Card ── */
     .card {
       background: var(--bg-card);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
       border: 1px solid var(--border);
       border-radius: 12px;
       box-shadow: var(--glass-edge), 0 4px 20px rgba(0, 0, 0, .3);
@@ -392,8 +442,8 @@
     }
 
     .card--success {
-      border-color: rgba(52, 199, 89, .22);
-      background: rgba(52, 199, 89, .06)
+      border-color: rgba(76, 195, 138, .22);
+      background: rgba(76, 195, 138, .06)
     }
 
     .card--warning {
@@ -402,13 +452,13 @@
     }
 
     .card--error {
-      border-color: rgba(255, 69, 58, .22);
+      border-color: rgba(229, 72, 77, .22);
       background: var(--red-dim)
     }
 
     .card--accent {
       border-color: var(--accent-dim);
-      background: rgba(10, 132, 255, .06)
+      background: rgba(163, 169, 184, .06)
     }
 
     /* ══ 3uTools Device Overview ══ */
@@ -504,14 +554,14 @@
     }
 
     .chip.blue {
-      border-color: rgba(10, 132, 255, .3);
-      background: rgba(10, 132, 255, .12);
+      border-color: rgba(163, 169, 184, .3);
+      background: rgba(163, 169, 184, .12);
       color: var(--accent)
     }
 
     .chip.green {
-      border-color: rgba(52, 199, 89, .3);
-      background: rgba(52, 199, 89, .12);
+      border-color: rgba(76, 195, 138, .3);
+      background: rgba(76, 195, 138, .12);
       color: var(--green)
     }
 
@@ -615,10 +665,8 @@
     .report-section {}
 
     .report-section__title {
-      font-size: .6rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+      font-size: .6875rem;
+      font-weight: 600;
       color: var(--text-3);
       margin-bottom: 8px
     }
@@ -720,12 +768,12 @@
       justify-content: center;
       gap: 7px;
       padding: 8px 16px;
-      border-radius: 999px;
+      border-radius: 8px;
       font-size: .8125rem;
       font-weight: 600;
-      letter-spacing: -.01em;
+      letter-spacing: 0;
       cursor: pointer;
-      transition: all var(--fast) var(--ease);
+      transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), transform var(--fast) var(--ease);
       border: 1px solid var(--border-s);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-1);
@@ -752,13 +800,14 @@
     .btn--accent {
       background: var(--accent);
       border-color: transparent;
-      color: #fff;
-      box-shadow: 0 0 20px var(--accent-glow)
+      color: #000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .3)
     }
 
     .btn--accent:hover {
-      background: #2998ff;
-      box-shadow: 0 0 28px var(--accent-glow), 0 4px 14px rgba(0, 0, 0, .3)
+      background: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .3)
     }
 
     .btn--white {
@@ -769,28 +818,29 @@
     }
 
     .btn--white:hover {
-      transform: scale(1.02) translateY(-1px);
-      box-shadow: 0 0 22px rgba(255, 255, 255, .14), 0 4px 14px rgba(0, 0, 0, .3)
+      background: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .3)
     }
 
     .btn--danger {
-      border-color: rgba(255, 69, 58, .38);
+      border-color: rgba(229, 72, 77, .38);
       color: var(--red)
     }
 
     .btn--danger:hover {
       background: var(--red-dim);
-      border-color: rgba(255, 69, 58, .58)
+      border-color: rgba(229, 72, 77, .58)
     }
 
     .btn--warning {
-      border-color: rgba(255, 159, 10, .38);
-      color: var(--orange)
+      border-color: var(--border-s);
+      color: var(--text-1)
     }
 
     .btn--warning:hover {
-      background: rgba(255, 159, 10, .11);
-      border-color: rgba(255, 159, 10, .58)
+      background: rgba(255, 255, 255, .11);
+      border-color: rgba(255, 255, 255, .24)
     }
 
     .btn--sm {
@@ -940,12 +990,10 @@
 
     .input-group label {
       display: block;
-      font-size: .6rem;
-      font-weight: 700;
-      color: var(--text-3);
-      margin-bottom: 5px;
-      text-transform: uppercase;
-      letter-spacing: .1em
+      font-size: .75rem;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 5px
     }
 
     .glass-input {
@@ -976,8 +1024,8 @@
       align-items: flex-start;
       gap: 9px;
       padding: 10px 12px;
-      background: rgba(10, 132, 255, .07);
-      border: 1px solid rgba(10, 132, 255, .2);
+      background: rgba(163, 169, 184, .07);
+      border: 1px solid rgba(163, 169, 184, .2);
       border-radius: 8px;
       font-size: .75rem;
       color: var(--text-2);
@@ -1009,7 +1057,7 @@
       border-radius: 10px;
       box-shadow: var(--glass-edge);
       cursor: pointer;
-      transition: all var(--fast) var(--ease);
+      transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), transform var(--fast) var(--ease);
       text-align: left;
       width: 100%
     }
@@ -1130,7 +1178,6 @@
       width: var(--p, 0%);
       background: var(--accent);
       border-radius: 999px;
-      box-shadow: 0 0 8px var(--accent-glow);
       transition: width .3s var(--ease)
     }
 
@@ -1189,18 +1236,16 @@
       align-items: center;
       gap: 9px;
       padding: 10px 18px;
-      background: rgba(20, 20, 28, 0.92);
-      backdrop-filter: saturate(180%) blur(32px);
-      -webkit-backdrop-filter: saturate(180%) blur(32px);
+      background: var(--bg-card-h);
       border: 1px solid var(--border-s);
       box-shadow: var(--glass-edge), 0 12px 36px rgba(0, 0, 0, .5);
-      border-radius: 999px;
+      border-radius: 8px;
       font-size: .8125rem;
       font-weight: 500;
       color: var(--text-1);
       opacity: 0;
-      transform: translateY(10px) scale(0.96);
-      transition: all .35s var(--ease)
+      transform: translateY(8px);
+      transition: opacity .35s var(--ease), transform .35s var(--ease)
     }
 
     .toast.show {
@@ -1216,13 +1261,11 @@
     }
 
     .toast--info .toast__dot {
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow)
+      background: var(--accent)
     }
 
     .toast--success .toast__dot {
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green)
+      background: var(--green)
     }
 
     .toast--warning .toast__dot {
@@ -1309,6 +1352,13 @@
           </svg>
           Backup
         </button>
+        <button class="nav" data-panel="files" onclick="switchPanel(this)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+          Files
+        </button>
         <button class="nav" data-panel="diagnostics" onclick="switchPanel(this)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -1365,7 +1415,7 @@
             <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
             <polyline points="17 6 23 6 23 12" />
           </svg>
-          Update
+          Update &amp; About
         </button>
       </aside>
 
@@ -1661,7 +1711,7 @@
                 style="cursor:pointer;display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:1px solid var(--border);transition:background var(--fast)"
                 onmouseover="this.style.background='rgba(255,255,255,.04)'" onmouseout="this.style.background=''">
                 <div
-                  style="width:38px;height:38px;border-radius:9px;background:var(--accent-dim);border:1px solid rgba(10,132,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  style="width:38px;height:38px;border-radius:9px;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1723,7 +1773,7 @@
                 </div>
                 <div style="padding:13px 15px">
                   <div
-                    style="font-size:.6875rem;font-weight:700;color:var(--orange);letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px">
+                    style="font-size:.6875rem;font-weight:700;color:var(--accent);letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px">
                     Erase &amp; Restore</div>
                   <div style="font-size:.75rem;color:var(--text-2);line-height:1.55">Factory wipe. Required for
                     wiping jailbreaks. Put device in recovery or DFU mode first.</div>
@@ -1791,27 +1841,27 @@
                 <div style="display:flex;flex-direction:column;gap:8px">
                   <div style="display:flex;align-items:center;gap:10px">
                     <div
-                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                       1</div>
                     <div style="font-size:.75rem;color:var(--text-2)">Quickly press Volume Up, then Volume Down</div>
                   </div>
                   <div style="display:flex;align-items:center;gap:10px">
                     <div
-                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                       2</div>
                     <div style="font-size:.75rem;color:var(--text-2)">Hold Side button until screen goes black (~3 s)
                     </div>
                   </div>
                   <div style="display:flex;align-items:center;gap:10px">
                     <div
-                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                       3</div>
                     <div style="font-size:.75rem;color:var(--text-2)">While holding Side, also press Volume Down for 5 s
                     </div>
                   </div>
                   <div style="display:flex;align-items:center;gap:10px">
                     <div
-                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                       4</div>
                     <div style="font-size:.75rem;color:var(--text-2)">Release Side only, keep holding Volume Down 5
                       more seconds</div>
@@ -1825,21 +1875,21 @@
                 <div style="display:flex;flex-direction:column;gap:8px">
                   <div style="display:flex;align-items:center;gap:10px">
                     <div
-                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                       1</div>
                     <div style="font-size:.75rem;color:var(--text-2)">Hold Side + Volume Down simultaneously for 8
                       seconds</div>
                   </div>
                   <div style="display:flex;align-items:center;gap:10px">
                     <div
-                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                       2</div>
                     <div style="font-size:.75rem;color:var(--text-2)">Release Side button only, keep holding Volume
                       Down 5 more seconds</div>
                   </div>
                   <div style="display:flex;align-items:center;gap:10px">
                     <div
-                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                      style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                       3</div>
                     <div style="font-size:.75rem;color:var(--text-2)">Screen stays black, iOSBridge will detect DFU
                       mode automatically</div>
@@ -1849,9 +1899,8 @@
             </div>
 
             <p class="slabel">Pwned DFU</p>
-            <div class="card"
-              style="padding:0;overflow:hidden;border-color:rgba(255,159,10,.25);background:rgba(255,159,10,.04)">
-              <div style="padding:12px 16px;border-bottom:1px solid rgba(255,159,10,.15)">
+            <div class="card" style="padding:0;overflow:hidden">
+              <div style="padding:12px 16px;border-bottom:1px solid var(--border)">
                 <div style="font-size:.75rem;font-weight:600;color:var(--text-1);margin-bottom:4px">checkm8 / limera1n
                   exploit</div>
                 <div style="font-size:.8125rem;color:var(--text-2);line-height:1.55">Sends the exploit payload while in
@@ -1859,14 +1908,14 @@
                   IPSW restores on A5–A11 devices.</div>
               </div>
               <div id="pwndfu-win" style="padding:12px 16px;display:flex;gap:8px">
-                <button class="btn btn--sm btn--danger" style="flex:1" onclick="pwnedDfu()">
+                <button class="btn btn--sm" style="flex:1" onclick="pwnedDfu()">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
                   Pwned DFU (limera1n)
                 </button>
-                <button class="btn btn--sm btn--danger" style="flex:1" onclick="customPwnedDfu()">
+                <button class="btn btn--sm" style="flex:1" onclick="customPwnedDfu()">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -1875,7 +1924,7 @@
                 </button>
               </div>
               <div id="pwndfu-unix" style="padding:12px 16px">
-                <button class="btn btn--sm btn--danger" id="pwndfu-unix-btn" style="width:100%" onclick="pwnedDfu()">
+                <button class="btn btn--sm" id="pwndfu-unix-btn" style="width:100%" onclick="pwnedDfu()">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -1888,7 +1937,7 @@
                     <span class="slabel" style="margin:0">Output</span>
                     <div style="display:flex;align-items:center;gap:8px">
                       <span id="pwn-status-badge" style="font-size:.6875rem;font-weight:600;color:var(--text-3)"></span>
-                      <button id="pwn-cancel-btn" class="btn btn--sm btn--danger" style="display:none;padding:2px 10px;font-size:.6875rem" onclick="pwnDfuCancel()">Cancel</button>
+                      <button id="pwn-cancel-btn" class="btn btn--sm" style="display:none;padding:2px 10px;font-size:.6875rem" onclick="pwnDfuCancel()">Cancel</button>
                     </div>
                   </div>
                   <div id="pwn-log" style="background:rgba(0,0,0,.55);border:1px solid var(--border);border-radius:8px;padding:11px 13px;height:200px;overflow-y:auto;font-family:'SF Mono','Consolas','Courier New',monospace;font-size:.6875rem;line-height:1.65;color:#c8d0da;white-space:pre-wrap;word-break:break-all;scrollbar-width:thin;scrollbar-color:var(--border-s) transparent"></div>
@@ -1909,7 +1958,7 @@
           <!-- ── Activation ─────────────────────────────────────────── -->
           <div class="panel" id="panel-activation">
             <div class="card" style="padding:14px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
-              <div style="width:36px;height:36px;border-radius:9px;background:var(--accent-dim);border:1px solid rgba(10,132,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">
+              <div style="width:36px;height:36px;border-radius:9px;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
               <div>
@@ -1956,8 +2005,8 @@
             <p class="slabel">Device Not Accepting Tickets?</p>
             <div class="card" style="padding:0;overflow:hidden">
               <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--border)">
-                <div style="width:38px;height:38px;border-radius:9px;background:rgba(255,159,10,.08);border:1px solid rgba(255,159,10,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <div style="width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 </div>
                 <div style="flex:1">
                   <div style="font-size:.8125rem;font-weight:600;color:var(--text-1);margin-bottom:2px">Re-Pair Device</div>
@@ -1979,7 +2028,7 @@
                 style="cursor:pointer;display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:1px solid var(--border);transition:background var(--fast)"
                 onmouseover="this.style.background='rgba(255,255,255,.04)'" onmouseout="this.style.background=''">
                 <div
-                  style="width:38px;height:38px;border-radius:9px;background:var(--accent-dim);border:1px solid rgba(10,132,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  style="width:38px;height:38px;border-radius:9px;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75"
                     stroke-linecap="round" stroke-linejoin="round">
                     <ellipse cx="12" cy="5" rx="9" ry="3" />
@@ -2002,8 +2051,8 @@
                 style="cursor:pointer;display:flex;align-items:center;gap:14px;padding:15px 16px;transition:background var(--fast)"
                 onmouseover="this.style.background='rgba(255,255,255,.04)'" onmouseout="this.style.background=''">
                 <div
-                  style="width:38px;height:38px;border-radius:9px;background:rgba(52,199,89,.1);border:1px solid rgba(52,199,89,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.75"
+                  style="width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.75"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
@@ -2041,6 +2090,67 @@
             </div>
           </div>
 
+          <!-- ── Files ──────────────────────────────────────────────── -->
+          <div class="panel" id="panel-files">
+            <div id="files-empty" class="card">
+              <div class="empty" style="padding:32px 16px">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+                <div class="empty__title">No device connected</div>
+                <div class="empty__sub">Connect a device to browse its files.</div>
+              </div>
+            </div>
+            <div id="files-unavailable" class="card" style="display:none">
+              <div class="empty" style="padding:32px 16px">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <div class="empty__title">Not available on this build</div>
+                <div class="empty__sub">afcclient wasn't found for this platform build.</div>
+              </div>
+            </div>
+
+            <div id="files-body" style="display:none">
+              <div style="display:flex;gap:6px;margin-bottom:10px">
+                <button class="nav is-active" id="files-tab-explorer" style="width:auto;flex:1;justify-content:center"
+                  onclick="filesSwitchTab('explorer')">Explorer</button>
+                <button class="nav" id="files-tab-gallery" style="width:auto;flex:1;justify-content:center"
+                  onclick="filesSwitchTab('gallery')">Gallery</button>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:140px">
+                  <button class="btn btn--sm" id="files-back-btn" style="padding:6px 9px;flex-shrink:0" disabled
+                    onclick="filesGoBack()" title="Back">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                  </button>
+                  <div class="mono-val" id="files-breadcrumb" style="flex:1">/</div>
+                </div>
+                <div class="btn-row" id="files-toolbar">
+                  <button class="btn btn--sm" onclick="filesUpload()">Upload</button>
+                  <button class="btn btn--sm" onclick="filesNewFolder()">New Folder</button>
+                </div>
+              </div>
+
+              <div class="card" style="padding:0;overflow:hidden" id="files-list-card">
+                <div id="files-list"></div>
+                <div id="files-list-empty" class="empty" style="display:none;padding:28px 16px">
+                  <div class="empty__sub">This folder is empty.</div>
+                </div>
+              </div>
+
+              <div class="qa-grid" id="files-gallery-grid" style="display:none;margin-top:4px"></div>
+            </div>
+          </div>
+
           <!-- ── Diagnostics ────────────────────────────────────────── -->
           <div class="panel" id="panel-diagnostics">
             <p class="slabel" style="margin-top:0">Power Management</p>
@@ -2066,7 +2176,7 @@
               <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px">
                 <div style="display:flex;align-items:center;gap:12px">
                   <div
-                    style="width:34px;height:34px;border-radius:8px;background:rgba(255,69,58,.08);border:1px solid rgba(255,69,58,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                    style="width:34px;height:34px;border-radius:8px;background:rgba(229, 72, 77,.08);border:1px solid rgba(229, 72, 77,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"
                       stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="12" cy="12" r="10" />
@@ -2080,6 +2190,67 @@
                   </div>
                 </div>
                 <button class="btn btn--sm btn--danger" onclick="shutdownDevice()">Shutdown</button>
+              </div>
+            </div>
+
+            <p class="slabel">Developer Disk Image</p>
+            <div class="card" style="padding:0;overflow:hidden;margin-bottom:10px" id="ddi-card">
+              <div
+                style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--border)">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div
+                    style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-2)" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="11" width="16" height="10" rx="2" />
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                      <line x1="12" y1="15" x2="12" y2="17" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="tt__main">Status</div>
+                    <div class="tt__sub" id="ddi-status">Tap Refresh to check</div>
+                  </div>
+                </div>
+                <button class="btn btn--sm" onclick="ddiRefresh()">Refresh</button>
+              </div>
+              <div id="ddi-output-wrap" style="display:none;padding:13px 16px;border-bottom:1px solid var(--border)">
+                <div id="ddi-output" style="background:rgba(0,0,0,.55);border:1px solid var(--border);border-radius:8px;padding:11px 13px;max-height:140px;overflow-y:auto;font-family:'SF Mono','Consolas','Courier New',monospace;font-size:.6875rem;line-height:1.65;color:#c8d0da;white-space:pre-wrap;word-break:break-all;scrollbar-width:thin;scrollbar-color:var(--border-s) transparent"></div>
+              </div>
+              <div
+                style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--border);cursor:pointer"
+                onclick="ddiPickPath()">
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:.8125rem;font-weight:600;color:var(--text-1);margin-bottom:3px">Disk Image</div>
+                  <div class="file-path" id="ddi-path-display"
+                    style="padding:0;background:transparent;border:none;border-radius:0;font-size:.6875rem">No image
+                    selected, click to browse</div>
+                </div>
+                <span class="btn btn--sm" style="pointer-events:none;flex-shrink:0">Browse…</span>
+              </div>
+              <div style="display:flex;gap:8px;padding:13px 16px">
+                <button class="btn btn--sm btn--accent" style="flex:1" onclick="ddiMount()">Mount</button>
+                <button class="btn btn--sm btn--danger" style="flex:1" onclick="ddiUnmount()">Unmount</button>
+              </div>
+              <div class="note" style="margin:13px 16px;margin-top:0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span>Point this at a DeveloperDiskImage you already have (from Xcode's own cache, typically under
+                  <code
+                    style="font-family:'SF Mono','Fira Code',monospace;font-size:.6875rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px">Xcode.app/.../DeviceSupport</code>).
+                  For iOS 17+, select the folder containing the <code
+                    style="font-family:'SF Mono','Fira Code',monospace;font-size:.6875rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px">.dmg</code>,
+                  <code
+                    style="font-family:'SF Mono','Fira Code',monospace;font-size:.6875rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px">BuildManifest.plist</code>
+                  and <code
+                    style="font-family:'SF Mono','Fira Code',monospace;font-size:.6875rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px">Firmware/</code>;
+                  for older iOS, select the <code
+                    style="font-family:'SF Mono','Fira Code',monospace;font-size:.6875rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px">.dmg</code>
+                  file directly.</span>
               </div>
             </div>
           </div>
@@ -2142,7 +2313,7 @@
                   <line x1="12" y1="8" x2="12" y2="12" />
                   <line x1="12" y1="16" x2="12.01" y2="16" />
                 </svg>
-                <span>Uses <a href="#" onclick="app.openExternal('https://github.com/verygenericname/SSHRD_Script'); return false">SSHRD_Script</a>
+                <span>Uses <a href="#" style="color:var(--text-1);text-decoration:underline" onclick="app.openExternal('https://github.com/verygenericname/SSHRD_Script'); return false">SSHRD_Script</a>
                   (A7–A11 / checkm8 devices only). Create the ramdisk, put the device in DFU, then Boot and Start SSH.
                   Default credentials are <strong>root</strong> / <strong>alpine</strong>. Once connected, run
                   <code style="font-family:'SF Mono','Fira Code',monospace;font-size:.6875rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px">mount_filesystems</code>
@@ -2222,7 +2393,7 @@
               <div
                 style="display:flex;align-items:center;gap:10px;padding:10px 15px;border-bottom:1px solid var(--border)">
                 <div
-                  style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                  style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                   1</div>
                 <div style="font-size:.75rem;color:var(--text-2)">Install <strong
                     style="color:var(--text-1)">OpenSSH</strong> from Cydia / Sileo on the jailbroken device</div>
@@ -2230,14 +2401,14 @@
               <div
                 style="display:flex;align-items:center;gap:10px;padding:10px 15px;border-bottom:1px solid var(--border)">
                 <div
-                  style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                  style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                   2</div>
                 <div style="font-size:.75rem;color:var(--text-2)">Connect device via USB and click <strong
                     style="color:var(--text-1)">Start Tunnel</strong> above (SSH preset)</div>
               </div>
               <div style="display:flex;align-items:center;gap:10px;padding:10px 15px">
                 <div
-                  style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(10,132,255,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:var(--accent);flex-shrink:0">
+                  style="width:20px;height:20px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.3);display:flex;align-items:center;justify-content:center;font-size:.625rem;font-weight:700;color:#07080d;flex-shrink:0">
                   3</div>
                 <div style="font-size:.75rem;color:var(--text-2)">Run <code
                     style="font-family:'SF Mono','Fira Code',monospace;font-size:.6875rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px">ssh root@localhost -p 2222</code>
@@ -2246,13 +2417,64 @@
                 </div>
               </div>
             </div>
+
+            <p class="slabel">SSH Terminal</p>
+            <div class="card" style="margin-bottom:10px" id="ssh-term-card">
+              <div class="port-row">
+                <div class="input-group"><label>Host</label><input type="text" class="glass-input"
+                    id="ssh-term-host" value="127.0.0.1"></div>
+                <div class="input-group"><label>Port</label><input type="text" class="glass-input"
+                    id="ssh-term-port" value="2222"></div>
+              </div>
+              <div class="input-group" style="margin-bottom:12px"><label>User</label><input type="text"
+                  class="glass-input" id="ssh-term-user" value="root"></div>
+              <div class="btn-row" style="margin-bottom:10px">
+                <button class="btn btn--accent" id="ssh-term-connect-btn" onclick="sshTermConnect()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5" />
+                    <line x1="12" y1="19" x2="20" y2="19" />
+                  </svg>
+                  Connect
+                </button>
+              </div>
+
+              <div id="ssh-term-log-wrap" style="display:none;margin-bottom:10px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                  <span class="slabel" style="margin:0">Output</span>
+                  <span id="ssh-term-status-badge" style="font-size:.6875rem;font-weight:600;color:var(--text-3)"></span>
+                </div>
+                <div id="ssh-term-log" style="background:rgba(0,0,0,.55);border:1px solid var(--border);border-radius:8px;padding:11px 13px;height:220px;overflow-y:auto;font-family:'SF Mono','Consolas','Courier New',monospace;font-size:.6875rem;line-height:1.65;color:#c8d0da;white-space:pre-wrap;word-break:break-all;scrollbar-width:thin;scrollbar-color:var(--border-s) transparent"></div>
+              </div>
+
+              <div id="ssh-term-input-row" style="display:none;gap:8px;margin-bottom:10px">
+                <input type="text" class="glass-input" id="ssh-term-input" placeholder="Command…" style="flex:1"
+                  onkeydown="if(event.key==='Enter') sshTermSendCommand()">
+                <button class="btn btn--sm" onclick="sshTermSendCommand()">Send</button>
+                <button class="btn btn--sm btn--danger" onclick="sshTermDisconnect()">Disconnect</button>
+              </div>
+
+              <div class="note" style="margin:0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span>Password prompts (including the default <strong>alpine</strong>) may not work through this
+                  embedded console — SSH needs a real terminal to read a password securely. Key-based auth works
+                  fine here; otherwise use the <code
+                    style="font-family:'SF Mono','Fira Code',monospace;font-size:.6875rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px">ssh root@localhost -p 2222</code>
+                  command above in a regular terminal instead.</span>
+              </div>
+            </div>
           </div>
 
           <!-- ── App Activation ─────────────────────────────────────── -->
           <div class="panel" id="panel-app-activation">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
               <div
-                style="width:22px;height:22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.6875rem;font-weight:700;color:#fff;flex-shrink:0">
+                style="width:22px;height:22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.6875rem;font-weight:700;color:#07080d;flex-shrink:0">
                 1</div>
               <p class="slabel" style="margin:0">Copy your Machine ID</p>
             </div>
@@ -2280,7 +2502,7 @@
 
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
               <div
-                style="width:22px;height:22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.6875rem;font-weight:700;color:#fff;flex-shrink:0">
+                style="width:22px;height:22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.6875rem;font-weight:700;color:#07080d;flex-shrink:0">
                 2</div>
               <p class="slabel" style="margin:0">Enter Activation Code</p>
             </div>
@@ -2316,7 +2538,7 @@
             <p class="slabel" style="margin-top:0">iTunes</p>
             <div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">
               <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--border);transition:background var(--fast)" onmouseover="this.style.background='rgba(255,255,255,.04)'" onmouseout="this.style.background=''">
-                <div style="width:38px;height:38px;border-radius:9px;background:var(--accent-dim);border:1px solid rgba(10,132,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <div style="width:38px;height:38px;border-radius:9px;background:var(--accent-dim);border:1px solid rgba(163, 169, 184,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                 </div>
                 <div style="flex:1">
@@ -2367,7 +2589,7 @@
               <div class="card" style="padding:28px 20px;text-align:center;color:var(--text-3);font-size:.8125rem">No apps found, connect a device and tap Refresh.</div>
             </div>
             <div id="apps-error" style="display:none">
-              <div class="card" style="padding:13px 16px;display:flex;align-items:center;gap:10px;border-color:rgba(255,69,58,.25);background:rgba(255,69,58,.04)">
+              <div class="card" style="padding:13px 16px;display:flex;align-items:center;gap:10px;border-color:rgba(229, 72, 77,.25);background:rgba(229, 72, 77,.04)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 <span style="font-size:.8125rem;color:var(--text-2)" id="apps-error-msg">Could not list apps.</span>
               </div>
@@ -2382,12 +2604,9 @@
           <div class="panel" id="panel-update">
             <div class="card" style="padding:0;overflow:hidden;margin-bottom:12px">
               <div style="padding:16px;display:flex;align-items:center;gap:14px">
-                <div style="width:48px;height:48px;border-radius:12px;background:var(--accent-dim);border:1px solid rgba(10,132,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                  <svg width="24" height="24" viewBox="0 0 62 124" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="59" height="121" rx="10"/><rect x="23" y="7" width="16" height="8" rx="4" fill="var(--accent)" stroke="none" opacity=".6"/><rect x="5" y="22" width="52" height="97" rx="3" fill="var(--accent)" opacity=".06" stroke="none"/></svg>
-                </div>
                 <div style="flex:1">
                   <div style="font-size:.9375rem;font-weight:700;color:var(--text-1)">iOSBridge</div>
-                  <div style="font-size:.75rem;color:var(--text-3);margin-top:2px">Version <span id="current-version-display">—</span></div>
+                  <div style="font-size:.75rem;color:var(--text-3);margin-top:2px">Version <span class="app-version-display" id="current-version-display">—</span></div>
                 </div>
                 <button class="btn btn--sm" onclick="checkForUpdate()" id="check-update-btn">Check for Update</button>
               </div>
@@ -2404,17 +2623,38 @@
             </div>
 
             <div id="update-current-card" style="display:none">
-              <div class="card" style="padding:13px 16px;display:flex;align-items:center;gap:10px;border-color:rgba(52,199,89,.25);background:rgba(52,199,89,.04)">
+              <div class="card" style="padding:13px 16px;display:flex;align-items:center;gap:10px;border-color:rgba(76, 195, 138,.25);background:rgba(76, 195, 138,.04)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 <span style="font-size:.8125rem;font-weight:600;color:var(--text-1)">You're up to date</span>
               </div>
             </div>
 
             <div id="update-error-card" style="display:none">
-              <div class="card" style="padding:13px 16px;display:flex;align-items:center;gap:10px;border-color:rgba(255,69,58,.25);background:rgba(255,69,58,.04)">
+              <div class="card" style="padding:13px 16px;display:flex;align-items:center;gap:10px;border-color:rgba(229, 72, 77,.25);background:rgba(229, 72, 77,.04)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 <span style="font-size:.8125rem;color:var(--text-2)" id="update-error-msg">Could not check for updates.</span>
               </div>
+            </div>
+
+            <p class="slabel">About</p>
+            <div class="card" style="padding:32px 24px;display:flex;flex-direction:column;align-items:center;text-align:center">
+              <img src="../assets/Icon.svg" alt="" width="72" height="72" style="border-radius:16px;margin-bottom:14px">
+              <div style="font-size:1.0625rem;font-weight:700;color:var(--text-1)">iOSBridge</div>
+              <div style="font-size:.75rem;color:var(--text-3);margin-top:2px;margin-bottom:20px">Version <span class="app-version-display">—</span></div>
+              <div style="width:100%;max-width:380px;border-top:1px solid var(--border);padding-top:18px">
+                <div style="font-size:.75rem;color:var(--text-2);line-height:1.9">
+                  Created by <strong style="color:var(--text-1)">DsSoft</strong>
+                  <br>Built with <a href="#" style="color:var(--text-1);text-decoration:underline" onclick="app.openExternal('https://electronjs.org'); return false">Electron</a>
+                  and <a href="#" style="color:var(--text-1);text-decoration:underline" onclick="app.openExternal('https://libimobiledevice.org'); return false">libimobiledevice</a>
+                  <br>checkm8 exploit (<a href="#" style="color:var(--text-1);text-decoration:underline" onclick="app.openExternal('https://github.com/verygenericname/gaster'); return false">gaster</a>) by 0x7ff, fork by verygenericname
+                  <br>SSH ramdisk tooling (<a href="#" style="color:var(--text-1);text-decoration:underline" onclick="app.openExternal('https://github.com/verygenericname/SSHRD_Script'); return false">SSHRD_Script</a>) by verygenericname
+                </div>
+              </div>
+              <div style="display:flex;gap:16px;margin-top:18px">
+                <a href="#" style="color:var(--text-2);text-decoration:underline;font-size:.75rem" onclick="app.openExternal('https://github.com/dssoftx/iOSBridge'); return false">GitHub</a>
+                <a href="#" style="color:var(--text-2);text-decoration:underline;font-size:.75rem" onclick="app.openExternal('https://www.dssoft.ch'); return false">dssoft.ch</a>
+              </div>
+              <div style="font-size:.6875rem;color:var(--text-3);margin-top:14px">&copy; DsSoft. All rights reserved.</div>
             </div>
           </div>
 
@@ -2424,6 +2664,12 @@
   </div><!-- /shell -->
 
   <div class="toast-stack" id="toast-stack"></div>
+
+  <div id="files-lightbox"
+    style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9998;align-items:center;justify-content:center;cursor:zoom-out"
+    onclick="filesCloseLightbox()">
+    <img id="files-lightbox-img" style="max-width:90%;max-height:90%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)">
+  </div>
 
   <script>
     const DEV_MODE = false
@@ -2451,6 +2697,8 @@
       if (btn.dataset.panel === 'apps' && currentUdid) loadApps()
       if (btn.dataset.panel === 'restore') loadSignedIpsw()
       if (btn.dataset.panel === 'sshrd') refreshSshrdPanel()
+      if (btn.dataset.panel === 'diagnostics' && currentUdid) ddiRefresh()
+      if (btn.dataset.panel === 'files') filesRefresh()
     }
 
     // ── Toast ──────────────────────────────────────────────────────────────────
@@ -2774,13 +3022,13 @@
       // Storage arc — circle fullness = free space %
       if (disk && disk.totalBytes) {
         const freePct = Math.round(disk.freeBytes / disk.totalBytes * 100)
-        const storColor = freePct > 30 ? 'var(--accent)' : freePct > 15 ? 'var(--orange)' : 'var(--red)'
+        const storColor = freePct > 30 ? 'var(--blue)' : freePct > 15 ? 'var(--orange)' : 'var(--red)'
         setArc('storage-arc', freePct, storColor)
         document.getElementById('ov-storage-free').textContent = fmtCircleGB(disk.freeBytes)
         document.getElementById('ov-storage-total').textContent = humanGB(disk.totalBytes) + ' total'
         document.getElementById('ov-storage-used').textContent = fmtGB(disk.usedBytes) + ' used'
       } else {
-        setArc('storage-arc', 0, 'var(--accent)')
+        setArc('storage-arc', 0, 'var(--blue)')
         document.getElementById('ov-storage-free').textContent = '—'
         document.getElementById('ov-storage-total').textContent = humanGB(d['TotalDiskCapacity']) + ' total'
         document.getElementById('ov-storage-used').textContent = '—'
@@ -2834,7 +3082,7 @@
       // Capacity & Power — battery from diagnostics
       let battRows = ''
       if (batt) {
-        const chgLabel = batt.isCharging ? 'Yes ⚡' : 'No'
+        const chgLabel = batt.isCharging ? 'Yes' : 'No'
         const healthCls = batt.health != null ? (batt.health >= 80 ? 'ok' : batt.health >= 60 ? 'warn' : 'err') : ''
         battRows =
           `<div class="rt-row" onclick="copyField(this)"><div class="rt-key">Battery Level</div><div class="rt-val">${batt.level != null ? batt.level + '%' : '—'}</div></div>` +
@@ -2984,6 +3232,11 @@
         toast('iDevice connected', 'success')
         document.getElementById('ov-udid').textContent = udid || '—'
         await fetchAndPopulate()
+        filesState.explorerPath = '/'
+        filesState.galleryPath = '/DCIM'
+        filesState.explorerHistory = []
+        filesState.galleryHistory = []
+        if (document.getElementById('panel-files').classList.contains('is-active')) filesLoadCurrent()
       })
 
       app.onDeviceDisconnected(() => {
@@ -2997,6 +3250,7 @@
         document.getElementById('ov-udid').textContent = '—'
         clearOverview()
         if (document.getElementById('panel-sshrd').classList.contains('is-active')) refreshSshrdPanel()
+        if (document.getElementById('panel-files').classList.contains('is-active')) filesLoadCurrent()
       })
     }
 
@@ -3338,6 +3592,66 @@
       sshrdSetBusy(false)
     }
 
+    // ── SSH Terminal (Network / SSH panel) ──────────────────────────────────────
+    async function sshTermConnect() {
+      const host = document.getElementById('ssh-term-host').value.trim() || '127.0.0.1'
+      const port = document.getElementById('ssh-term-port').value.trim() || '22'
+      const user = document.getElementById('ssh-term-user').value.trim() || 'root'
+      document.getElementById('ssh-term-connect-btn').disabled = true
+      const wrap = document.getElementById('ssh-term-log-wrap')
+      const log = document.getElementById('ssh-term-log')
+      const badge = document.getElementById('ssh-term-status-badge')
+      wrap.style.display = 'block'
+      log.textContent = ''
+      badge.textContent = 'Connecting…'
+      badge.style.color = 'var(--text-3)'
+      document.getElementById('ssh-term-input-row').style.display = 'flex'
+      app.onSshTermOutput(({ type, text }) => {
+        if (type === 'out') {
+          log.textContent += text
+          log.scrollTop = log.scrollHeight
+          badge.textContent = 'Connected'
+          badge.style.color = 'var(--green)'
+        } else if (type === 'done') {
+          badge.textContent = 'Disconnected'
+          badge.style.color = 'var(--text-3)'
+          document.getElementById('ssh-term-connect-btn').disabled = false
+          document.getElementById('ssh-term-input-row').style.display = 'none'
+        } else if (type === 'err') {
+          log.textContent += '\n[ERROR] ' + text
+          log.scrollTop = log.scrollHeight
+          badge.textContent = 'Error'
+          badge.style.color = 'var(--red)'
+          document.getElementById('ssh-term-connect-btn').disabled = false
+          document.getElementById('ssh-term-input-row').style.display = 'none'
+        }
+      })
+      const res = await app.sshConnect({ host, port, user })
+      if (res && res.error) {
+        badge.textContent = 'Error'
+        badge.style.color = 'var(--red)'
+        log.textContent += '[ERROR] ' + res.error
+        document.getElementById('ssh-term-connect-btn').disabled = false
+        document.getElementById('ssh-term-input-row').style.display = 'none'
+        toast(res.error, 'error', 5000)
+      }
+    }
+
+    function sshTermSendCommand() {
+      const input = document.getElementById('ssh-term-input')
+      const text = input.value
+      if (!text) return
+      document.getElementById('ssh-term-log').textContent += '\n$ ' + text + '\n'
+      app.sshSendInput(text)
+      input.value = ''
+    }
+
+    async function sshTermDisconnect() {
+      await app.sshDisconnect()
+      document.getElementById('ssh-term-input-row').style.display = 'none'
+      document.getElementById('ssh-term-connect-btn').disabled = false
+    }
+
     function refreshSshrdPanel() {
       const empty = document.getElementById('sshrd-empty')
       const body = document.getElementById('sshrd-body')
@@ -3405,7 +3719,7 @@
       ;['update-available-card', 'update-current-card', 'update-error-card'].forEach(id => document.getElementById(id).style.display = 'none')
       try {
         const r = await app.checkForUpdate()
-        document.getElementById('current-version-display').textContent = r.current
+        document.querySelectorAll('.app-version-display').forEach(el => el.textContent = r.current)
         if (r.upToDate) {
           document.getElementById('update-current-card').style.display = 'block'
         } else {
@@ -3522,7 +3836,7 @@
       if (entered === correct) {
         await app.setActivated(true); isActivated = true
         el.innerHTML = `<span class="status-msg ok">Activation successful. Enjoy iOSBridge!</span>`
-        toast('Activated successfully!', 'success', 5000)
+        toast('Activated successfully', 'success', 5000)
         if (selectedServer) document.getElementById('activate-btn').disabled = false
       } else {
         el.innerHTML = `<span class="status-msg err">Invalid code. Please check and try again.</span>`
@@ -3550,6 +3864,287 @@
     // ── Diagnostics ────────────────────────────────────────────────────────────
     async function restartDevice() { if (!currentUdid) { toast('No device connected', 'error'); return } await app.restartDevice(currentUdid); toast('Restarting device…', 'info') }
     async function shutdownDevice() { if (!currentUdid) { toast('No device connected', 'error'); return } await app.shutdownDevice(currentUdid); toast('Shutting down…', 'warning') }
+
+    // ── Developer Disk Image (Diagnostics panel) ─────────────────────────────────
+    let ddiSelectedPath = ''
+
+    async function ddiPickPath() {
+      const picked = await app.pickDdi()
+      if (!picked) return
+      ddiSelectedPath = picked
+      document.getElementById('ddi-path-display').textContent = picked
+      document.getElementById('ddi-path-display').classList.add('has-file')
+    }
+
+    // ideviceimagemounter's plain `list` output is a libplist text dump, not
+    // a documented stable format — rather than guess-parse a "mounted"
+    // boolean out of it, show the real output verbatim (same philosophy as
+    // every other command-output panel in this app) and let the status line
+    // reflect whether the command itself succeeded.
+    async function ddiRefresh() {
+      if (!currentUdid) { toast('No device connected', 'error'); return }
+      const status = document.getElementById('ddi-status')
+      const wrap = document.getElementById('ddi-output-wrap')
+      const out = document.getElementById('ddi-output')
+      status.textContent = 'Checking…'
+      const res = await app.ddiList(currentUdid)
+      if (res && res.error) {
+        status.textContent = res.error
+        wrap.style.display = 'none'
+        return
+      }
+      const raw = (res && res.out || '').trim()
+      status.textContent = raw ? 'See output below' : 'No image mounted'
+      wrap.style.display = raw ? 'block' : 'none'
+      out.textContent = raw
+    }
+
+    async function ddiMount() {
+      if (!currentUdid) { toast('No device connected', 'error'); return }
+      if (!ddiSelectedPath) { toast('Select a disk image first', 'warning'); return }
+      toast('Mounting disk image…', 'info')
+      const res = await app.ddiMount({ udid: currentUdid, ddiPath: ddiSelectedPath })
+      if (res && res.error) { toast(res.error, 'error', 5000); return }
+      toast('Mount command sent', 'success')
+      ddiRefresh()
+    }
+
+    async function ddiUnmount() {
+      if (!currentUdid) { toast('No device connected', 'error'); return }
+      if (!ddiSelectedPath) { toast('Select the mounted path first', 'warning'); return }
+      const res = await app.ddiUnmount({ udid: currentUdid, mountPath: ddiSelectedPath })
+      if (res && res.error) { toast(res.error, 'error', 5000); return }
+      toast('Unmount command sent', 'success')
+      ddiRefresh()
+    }
+
+    // ── Files (Explorer + Gallery) ────────────────────────────────────────────
+    // Explorer and Gallery share one afc-list-backed loader — Gallery is just
+    // Explorer pinned under /DCIM with a grid instead of rows and no write
+    // actions. Each mode keeps its own current path so switching tabs doesn't
+    // lose place in either one.
+    let filesState = { mode: 'explorer', explorerPath: '/', galleryPath: '/DCIM', explorerHistory: [], galleryHistory: [] }
+
+    function filesJoinPath(base, name) { return base === '/' ? '/' + name : base + '/' + name }
+    function filesCurrentPath() { return filesState.mode === 'gallery' ? filesState.galleryPath : filesState.explorerPath }
+    function filesSetCurrentPath(p) { if (filesState.mode === 'gallery') filesState.galleryPath = p; else filesState.explorerPath = p }
+    function filesHistory() { return filesState.mode === 'gallery' ? filesState.galleryHistory : filesState.explorerHistory }
+
+    function filesFormatSize(bytes) {
+      if (bytes == null || isNaN(bytes)) return ''
+      if (bytes < 1024) return bytes + ' B'
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'
+      if (bytes < 1024 * 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + ' MB'
+      return (bytes / 1024 / 1024 / 1024).toFixed(2) + ' GB'
+    }
+
+    function filesRenderBreadcrumb(p) {
+      const el = document.getElementById('files-breadcrumb')
+      const parts = p.split('/').filter(Boolean)
+      let html = `<span style="cursor:pointer;color:var(--accent)" onclick="filesGoTo('/')">/</span>`
+      let acc = ''
+      parts.forEach((part, i) => {
+        acc += '/' + part
+        const isLast = i === parts.length - 1
+        html += `<span style="cursor:pointer;color:${isLast ? 'var(--text-1)' : 'var(--accent)'}" onclick="filesGoTo('${acc.replace(/'/g, "\\'")}')"> ${part}${isLast ? '' : ' /'}</span>`
+      })
+      el.innerHTML = html
+    }
+
+    // A real back stack (not just "go to parent") — jumping sideways via a
+    // breadcrumb segment or into a folder both push where you came from, so
+    // Back always retraces your actual path, not just up one level.
+    function filesNavigate(path) {
+      const from = filesCurrentPath()
+      if (path !== from) filesHistory().push(from)
+      filesSetCurrentPath(path)
+      filesLoadCurrent()
+    }
+    function filesGoTo(path) { filesNavigate(path) }
+    function filesNavigateInto(name) { filesNavigate(filesJoinPath(filesCurrentPath(), name)) }
+
+    function filesGoBack() {
+      const hist = filesHistory()
+      if (!hist.length) return
+      filesSetCurrentPath(hist.pop())
+      filesLoadCurrent()
+    }
+
+    function filesSwitchTab(mode) {
+      filesState.mode = mode
+      document.getElementById('files-tab-explorer').classList.toggle('is-active', mode === 'explorer')
+      document.getElementById('files-tab-gallery').classList.toggle('is-active', mode === 'gallery')
+      filesLoadCurrent()
+    }
+
+    async function filesRefresh() { filesLoadCurrent() }
+
+    async function filesLoadCurrent() {
+      const emptyEl = document.getElementById('files-empty')
+      const unavailEl = document.getElementById('files-unavailable')
+      const bodyEl = document.getElementById('files-body')
+      if (!currentUdid) {
+        emptyEl.style.display = 'block'; unavailEl.style.display = 'none'; bodyEl.style.display = 'none'
+        return
+      }
+      emptyEl.style.display = 'none'
+      const path = filesCurrentPath()
+      const res = await app.afcList({ udid: currentUdid, remotePath: path })
+      if (res && res.error && res.error.includes('not available')) {
+        unavailEl.style.display = 'block'; bodyEl.style.display = 'none'
+        return
+      }
+      unavailEl.style.display = 'none'; bodyEl.style.display = 'block'
+      filesRenderBreadcrumb(path)
+      document.getElementById('files-back-btn').disabled = filesHistory().length === 0
+      if (res && res.error) { toast(res.error, 'error', 4000); return }
+      const entries = (res.entries || []).slice().sort((a, b) => (b.isDir - a.isDir) || a.name.localeCompare(b.name))
+      const listCard = document.getElementById('files-list-card')
+      const grid = document.getElementById('files-gallery-grid')
+      const toolbar = document.getElementById('files-toolbar')
+      if (filesState.mode === 'gallery') {
+        listCard.style.display = 'none'; toolbar.style.display = 'none'; grid.style.display = 'grid'
+        filesRenderGallery(entries)
+      } else {
+        grid.style.display = 'none'; toolbar.style.display = 'flex'; listCard.style.display = 'block'
+        filesRenderList(entries)
+      }
+    }
+
+    function filesRenderList(entries) {
+      const list = document.getElementById('files-list')
+      const emptyEl = document.getElementById('files-list-empty')
+      if (!entries.length) { list.innerHTML = ''; emptyEl.style.display = 'block'; return }
+      emptyEl.style.display = 'none'
+      list.innerHTML = entries.map(en => {
+        const safeName = en.name.replace(/'/g, "\\'")
+        const icon = en.isDir
+          ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'
+          : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'
+        const sizeLabel = en.isDir ? '' : filesFormatSize(en.size)
+        return `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)">
+          <div style="flex-shrink:0">${icon}</div>
+          <div style="flex:1;min-width:0;font-size:.8125rem;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${en.isDir ? 'cursor:pointer' : ''}" ${en.isDir ? `onclick="filesNavigateInto('${safeName}')"` : ''}>${en.name}</div>
+          <div style="font-size:.6875rem;color:var(--text-3);flex-shrink:0;min-width:56px;text-align:right">${sizeLabel}</div>
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            ${en.isDir ? '' : `<button class="btn btn--sm" style="padding:4px 8px" onclick="filesDownloadEntry('${safeName}', false)">Get</button>`}
+            <button class="btn btn--sm btn--danger" style="padding:4px 8px" onclick="filesDeleteEntry('${safeName}', ${en.isDir})">Del</button>
+          </div>
+        </div>`
+      }).join('')
+      const rows = list.children
+      if (rows.length) rows[rows.length - 1].style.borderBottom = 'none'
+    }
+
+    // Thumbnails are generated on demand (one afcclient download + a decode
+    // pass per photo) — fine for what's on screen, far too slow to fire for
+    // a whole camera-roll folder at once. A small concurrency queue plus an
+    // IntersectionObserver means only visible tiles ever request one, and
+    // only a few at a time.
+    const THUMB_CONCURRENCY = 4
+    let thumbQueue = []
+    let thumbActive = 0
+    function thumbEnqueue(fn) {
+      thumbQueue.push(fn)
+      thumbPump()
+    }
+    function thumbPump() {
+      while (thumbActive < THUMB_CONCURRENCY && thumbQueue.length) {
+        const fn = thumbQueue.shift()
+        thumbActive++
+        fn().finally(() => { thumbActive--; thumbPump() })
+      }
+    }
+
+    let galleryObserver = null
+    const GALLERY_FOLDER_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'
+    const GALLERY_IMAGE_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'
+
+    function filesRenderGallery(entries) {
+      const grid = document.getElementById('files-gallery-grid')
+      if (galleryObserver) { galleryObserver.disconnect(); galleryObserver = null }
+      if (!entries.length) { grid.innerHTML = '<div class="empty" style="padding:28px 16px;grid-column:1/-1"><div class="empty__sub">No items here.</div></div>'; return }
+      const basePath = filesCurrentPath()
+      grid.innerHTML = entries.map((en, i) => {
+        const safeName = en.name.replace(/'/g, "\\'")
+        const action = en.isDir ? `filesNavigateInto('${safeName}')` : `filesPreview('${safeName}')`
+        if (en.isDir) {
+          return `<button class="gallery-tile is-dir" onclick="${action}">${GALLERY_FOLDER_ICON}<span>${en.name}</span></button>`
+        }
+        return `<button class="gallery-tile" onclick="${action}" data-thumb-idx="${i}">${GALLERY_IMAGE_ICON}</button>`
+      }).join('')
+
+      const tiles = grid.querySelectorAll('[data-thumb-idx]')
+      if (!tiles.length) return
+      galleryObserver = new IntersectionObserver(observed => {
+        observed.forEach(obsEntry => {
+          if (!obsEntry.isIntersecting) return
+          const tile = obsEntry.target
+          galleryObserver.unobserve(tile)
+          const en = entries[Number(tile.dataset.thumbIdx)]
+          const remotePath = filesJoinPath(basePath, en.name)
+          thumbEnqueue(async () => {
+            const res = await app.afcThumbnail({ udid: currentUdid, remotePath })
+            if (res && res.ok && res.thumbPath && tile.isConnected) {
+              tile.innerHTML = `<img src="file://${res.thumbPath}" loading="lazy">`
+            }
+          })
+        })
+      }, { root: document.querySelector('.panels'), rootMargin: '300px' })
+      tiles.forEach(t => galleryObserver.observe(t))
+    }
+
+    async function filesUpload() {
+      if (!currentUdid) { toast('No device connected', 'error'); return }
+      const localPath = await app.pickFile()
+      if (!localPath) return
+      const name = localPath.split(/[\\/]/).pop()
+      const remotePath = filesJoinPath(filesCurrentPath(), name)
+      toast('Uploading…', 'info')
+      const res = await app.afcUpload({ udid: currentUdid, localPath, remotePath })
+      if (res && res.error) { toast(res.error, 'error', 5000); return }
+      toast('Upload complete', 'success')
+      filesLoadCurrent()
+    }
+
+    async function filesNewFolder() {
+      if (!currentUdid) { toast('No device connected', 'error'); return }
+      const name = prompt('Folder name')
+      if (!name) return
+      const res = await app.afcMkdir({ udid: currentUdid, remotePath: filesJoinPath(filesCurrentPath(), name) })
+      if (res && res.error) { toast(res.error, 'error', 5000); return }
+      filesLoadCurrent()
+    }
+
+    async function filesDownloadEntry(name, isDir) {
+      if (!currentUdid) { toast('No device connected', 'error'); return }
+      const destDir = await app.pickFolder()
+      if (!destDir) return
+      const sep = app.isWin ? '\\' : '/'
+      toast('Downloading…', 'info')
+      const res = await app.afcDownload({ udid: currentUdid, remotePath: filesJoinPath(filesCurrentPath(), name), localPath: destDir + sep + name, recursive: isDir })
+      if (res && res.error) { toast(res.error, 'error', 5000); return }
+      toast('Download complete', 'success')
+    }
+
+    async function filesDeleteEntry(name, isDir) {
+      if (!currentUdid) { toast('No device connected', 'error'); return }
+      if (!confirm(`Delete "${name}"? This can't be undone.`)) return
+      const res = await app.afcRm({ udid: currentUdid, remotePath: filesJoinPath(filesCurrentPath(), name), recursive: isDir })
+      if (res && res.error) { toast(res.error, 'error', 5000); return }
+      filesLoadCurrent()
+    }
+
+    async function filesPreview(name) {
+      if (!currentUdid) { toast('No device connected', 'error'); return }
+      toast('Loading preview…', 'info')
+      const res = await app.afcDownload({ udid: currentUdid, remotePath: filesJoinPath(filesCurrentPath(), name) })
+      if (res && res.error) { toast(res.error, 'error', 5000); return }
+      document.getElementById('files-lightbox-img').src = 'file://' + res.localPath
+      document.getElementById('files-lightbox').style.display = 'flex'
+    }
+
+    function filesCloseLightbox() { document.getElementById('files-lightbox').style.display = 'none' }
 
     // ── iProxy ─────────────────────────────────────────────────────────────────
     function setIproxyPreset(local, remote) {
@@ -3603,7 +4198,8 @@
         card.style.display = 'block'
         el.innerHTML = `<span class="status-msg ok">iOSBridge is activated.</span>`
       }
-      document.getElementById('current-version-display').textContent = await app.getAppVersion()
+      const appVersion = await app.getAppVersion()
+      document.querySelectorAll('.app-version-display').forEach(el => el.textContent = appVersion)
     })
     window.addEventListener('beforeunload', () => app.stopUsbWatch())
   </script>
