@@ -1,4 +1,4 @@
-name: Build Linux
+name: Build Linux x86_64
 
 # Builds the AppImage + deb. Your deps script was tested on Fedora, but the
 # build logic (autogen / make / ldd / patchelf) is distro-agnostic — only the
