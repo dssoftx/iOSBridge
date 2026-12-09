@@ -1,4 +1,4 @@
-name: Build macOS
+name: Build macOS arm64
 
 # arm64-only. GitHub no longer offers Intel (macos-13) runners, so the x64 dmg
 # is built locally on the Intel dev machine:
