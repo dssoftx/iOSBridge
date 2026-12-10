@@ -44,6 +44,7 @@ pacman -S --needed --noconfirm \
 
 CPUS=$(nproc 2>/dev/null || echo 4)
 STAGING_POSIX="$(cygpath -u "$STAGING")"
+OUT_BIN_POSIX="$(cygpath -u "$OUT_BIN")"
 
 export PKG_CONFIG_PATH="$STAGING_POSIX/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 export LDFLAGS="-L$STAGING_POSIX/lib${LDFLAGS:+ $LDFLAGS}"
@@ -121,6 +122,11 @@ fi
 # is ours to ship, anything under /c/Windows is the OS and must NOT be copied.
 echo ""
 echo "━━━ Collecting DLLs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+# Anything NOT under the Windows directory is ours to ship. Deliberately a
+# blacklist of the OS, not a whitelist of our own paths: the repo/staging
+# location differs per machine (C:\Users\... locally, D:\a\... on GitHub
+# runners), and a path whitelist silently skipped our own DLLs in CI.
+OS_DLL_RE='^/[a-z]/windows/'
 collect_dlls() {
   local src="$1" dll
   while IFS= read -r dll; do
@@ -130,7 +136,7 @@ collect_dlls() {
     cp -L "$dll" "$OUT_BIN/$name"
     echo "  + $name"
     collect_dlls "$OUT_BIN/$name"
-  done < <(ldd "$src" 2>/dev/null | awk '/=>/ {print $3}' | grep -i -E '^/(ucrt64|c/.*/deps-staging-win)' || true)
+  done < <(ldd "$src" 2>/dev/null | awk '/=>/ {print $3}' | grep -i -v -E "$OS_DLL_RE" || true)
 }
 for f in "$OUT_BIN"/*.exe; do collect_dlls "$f"; done
 
@@ -140,8 +146,17 @@ echo "━━━ Verifying bundle is self-contained ━━━━━━━━━�
 bad=0
 for f in "$OUT_BIN"/*.exe; do
   if ldd "$f" 2>/dev/null | grep -i -E 'not found' ; then echo "  ✗ $(basename "$f") has unresolved DLLs"; bad=1; fi
-  if ldd "$f" 2>/dev/null | awk '/=>/ {print $3}' | grep -i -E '^/(ucrt64|usr)/' ; then
-    echo "  ✗ $(basename "$f") still resolves a DLL outside the bundle"; bad=1
+  # Every resolved DLL must live in the bundle itself or be a Windows OS DLL.
+  stray="$(ldd "$f" 2>/dev/null | awk '/=>/ {print $3}' | grep -i -v -E "$OS_DLL_RE" | grep -v -F "$OUT_BIN_POSIX/" || true)"
+  if [[ -n "$stray" ]]; then
+    echo "$stray"; echo "  ✗ $(basename "$f") resolves DLLs from outside the bundle"; bad=1
+  fi
+done
+# Also check the DLLs themselves (they have dependencies too).
+for f in "$OUT_BIN"/*.dll; do
+  stray="$(ldd "$f" 2>/dev/null | awk '/=>/ {print $3}' | grep -i -v -E "$OS_DLL_RE" | grep -v -F "$OUT_BIN_POSIX/" || true)"
+  if [[ -n "$stray" ]]; then
+    echo "$stray"; echo "  ✗ $(basename "$f") resolves DLLs from outside the bundle"; bad=1
   fi
 done
 [[ $bad -eq 0 ]] || { echo "ERROR: bundle is not self-contained"; exit 1; }
