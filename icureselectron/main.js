@@ -13,11 +13,12 @@ const MAC   = platform === 'darwin'
 const EXT   = WIN ? '.exe' : ''
 
 function resolveBase() {
-  if (WIN) return 'C:\\iCures\\Dependencies\\lim\\'
   if (app.isPackaged) {
     const bundled = path.join(process.resourcesPath, 'bin') + path.sep
-    if (fs.existsSync(bundled + 'ideviceinfo')) return bundled
+    if (fs.existsSync(bundled + 'ideviceinfo' + EXT)) return bundled
   }
+  // Windows dev: output of scripts/build-deps_win.sh (MSYS2 UCRT64)
+  if (WIN) return path.join(__dirname, 'build', 'native', 'win', 'bin') + path.sep
   if (MAC) {
     if (fs.existsSync('/opt/homebrew/bin/ideviceinfo')) return '/opt/homebrew/bin/'
     return '/usr/local/bin/'
@@ -35,14 +36,13 @@ const BASE           = resolveBase()
 // populates, causing `spawn ENOENT` the moment Pwned DFU is tried outside a
 // packaged build.
 function resolveGaster() {
-  if (WIN) return 'C:\\iCures\\Dependencies\\gaster.exe'
   if (app.isPackaged) {
-    const bundled = path.join(process.resourcesPath, 'bin', 'gaster')
+    const bundled = path.join(process.resourcesPath, 'bin', 'gaster' + EXT)
     if (fs.existsSync(bundled)) return bundled
   }
-  const devLocal = path.join(__dirname, 'build', 'native', MAC ? 'mac' : 'linux', 'bin', 'gaster')
+  const devLocal = path.join(__dirname, 'build', 'native', WIN ? 'win' : MAC ? 'mac' : 'linux', 'bin', 'gaster' + EXT)
   if (fs.existsSync(devLocal)) return devLocal
-  return BASE + 'gaster'
+  return BASE + 'gaster' + EXT
 }
 const GASTER           = resolveGaster()
 const IDEVICERESTORE   = BASE + 'idevicerestore' + EXT
@@ -384,19 +384,13 @@ ipcMain.handle('set-activated', (_, value) => {
 })
 
 // ── Flash IPSW ─────────────────────────────────────────────────────────────
-ipcMain.handle('flash-ipsw', async (e, { filePath, useNewLib, erase }) => {
+ipcMain.handle('flash-ipsw', async (e, { filePath, erase }) => {
   const send = (type, text) => {
     const win = BrowserWindow.fromWebContents(e.sender)
     if (win && !win.isDestroyed()) win.webContents.send('flash-output', { type, text })
   }
-  let exe, args
-  if (WIN) {
-    exe  = BASE + (useNewLib ? 'idr1.exe' : 'idr.exe')
-    args = [...(erase ? ['-y', '-e'] : []), filePath]
-  } else {
-    exe  = IDEVICERESTORE
-    args = [...(erase ? ['-y', '-e'] : []), filePath]
-  }
+  const exe  = IDEVICERESTORE
+  const args = [...(erase ? ['-y', '-e'] : []), filePath]
   return new Promise(resolve => {
     const p = spawn(exe, args, { shell: false, windowsHide: true })
     p.stdout.on('data', d => send('out', d.toString()))

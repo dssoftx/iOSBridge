@@ -38,14 +38,14 @@ There is no test runner, linter, or formatter configured in `package.json` — d
 - `main.js` creates windows via `createWindow(page, opts)`, which loads `pages/${page}.html`; `app.openWindow(page)` (exposed in preload) is how the renderer opens additional windows.
 
 **Native binary resolution** (`resolveBase()` in `main.js`): the app shells out to `libimobiledevice` CLI tools (`ideviceinfo`, `idevice_id`, `idevicediagnostics`, `idevicebackup2`, `idevicerestore`, `ideviceinstaller`, `irecovery`, `iproxy`, etc.) rather than linking a library. Resolution order:
-1. Windows: always `C:\iCures\Dependencies\lim\`
+1. (Windows no longer uses C:\iCures) packaged: `resourcesPath/bin/`; Windows dev: `build/native/win/bin/` from `scripts/build-deps_win.sh` (MSYS2 UCRT64)
 2. Packaged app: bundled `resourcesPath/bin/` (from `build.*.extraResources` in `package.json`, populated by `scripts/build-deps.sh`)
 3. macOS dev: `/opt/homebrew/bin/` or `/usr/local/bin/`
 4. Fallback: `/usr/bin/`
 
 Windows-only tools have hardcoded paths outside `BASE` (`GASTER` for `gaster.exe`, `IDEVICERESTORE` pointing at `libimdevice`). `EXT` appends `.exe` on Windows. When adding a new shell-out, follow this same `BASE + name + EXT` pattern and check platform branches (`WIN`/`MAC`) for tool availability — several features (e.g. `custom-pwned-dfu`/gaster, the DFU pwn terminal launcher) are platform-gated.
 
-**`scripts/build-deps.sh`** (and its mac-ARM/Linux variants) clone and build the libimobiledevice stack from source (`libplist`, `libimobiledevice-glue`, `libusbmuxd`, `libtatsu`, `libimobiledevice`, `libideviceactivation`, `libirecovery`, `idevicerestore`, `ideviceinstaller`) into `build/native/{mac,linux}/{bin,libs}`, which electron-builder then bundles as `extraResources`. On Windows, dependencies are instead expected to already exist at `C:\iCures` on the target machine (installed via the NSIS custom install hook in `scripts/installer.nsh`, which robocopies bundled resources from the installer into `C:\iCures`).
+**`scripts/build-deps.sh`** (and its mac-ARM/Linux variants) clone and build the libimobiledevice stack from source (`libplist`, `libimobiledevice-glue`, `libusbmuxd`, `libtatsu`, `libimobiledevice`, `libideviceactivation`, `libirecovery`, `idevicerestore`, `ideviceinstaller`) into `build/native/{mac,linux}/{bin,libs}`, which electron-builder then bundles as `extraResources`. On Windows, `scripts/build-deps_win.sh` does the same inside MSYS2 UCRT64 into `build/native/win/bin` (exes + their DLLs, flat), bundled as `resources\bin`; nothing is installed to `C:\iCures` any more.
 
 **IPSW device identification**: `main.js` maintains an in-memory + disk-persisted cache (`ipsw-devices.json` in `userData`) of the ipsw.me `/v4/devices` list, refreshed on app startup when network is reachable (`refreshDeviceCache`) and read from disk otherwise (`loadDeviceCacheFromDisk`). `identify-recovery-device` matches a device in recovery/DFU by `cpid`/`bdid` against this cache; `check-signed-ipsw` and `download-ipsw` hit the live ipsw.me API directly for firmware listing/download. Any DFU/recovery-device-identification work should go through this cache rather than re-querying the network each time.
 

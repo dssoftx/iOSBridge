@@ -1,0 +1,45 @@
+name: Build Windows x64 (Electron)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: [ "v*" ]
+
+defaults:
+  run:
+    working-directory: icureselectron
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: icureselectron/package-lock.json
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          path-type: inherit   # keep node/npm on PATH inside msys2 shell
+
+      - run: npm ci
+        shell: bash
+
+      - name: Build libimobiledevice stack (MSYS2 UCRT64)
+        shell: msys2 {0}
+        run: bash scripts/build-deps_win.sh
+
+      - name: Package installer
+        shell: bash
+        run: npx electron-builder --win --x64 --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iosbridge-windows
+          path: icureselectron/dist/*.exe
+          if-no-files-found: error

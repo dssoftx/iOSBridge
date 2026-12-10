@@ -14,7 +14,8 @@
     "prebuild:mac": "node scripts/gen-icons.js && mkdir -p build/native/mac/bin build/native/mac/libs build/native/mac/sshrd",
     "prebuild:linux": "node scripts/gen-icons.js && mkdir -p build/native/linux/bin build/native/linux/libs build/native/linux/sshrd",
     "build:deps": "bash scripts/build-deps.sh",
-    "build:deps:clean": "bash scripts/build-deps.sh --clean"
+    "build:deps:clean": "bash scripts/build-deps.sh --clean",
+    "build:deps:win": "bash scripts/build-deps_win.sh"
   },
   "build": {
     "appId": "com.dssoft.iosbridge",
@@ -24,11 +25,10 @@
       "icon": "assets/icon.ico",
       "extraResources": [
         {
-          "from": "C:\\iCures",
-          "to": "iCures",
+          "from": "build/native/win/bin",
+          "to": "bin",
           "filter": [
-            "**/*",
-            "!Username.txt"
+            "**/*"
           ]
         }
       ]

@@ -1728,20 +1728,12 @@
                 <span class="btn btn--sm" style="pointer-events:none;flex-shrink:0">Browse…</span>
               </div>
               <div
-                style="display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--border)">
+                style="display:flex;align-items:center;justify-content:space-between;padding:11px 16px">
                 <div>
                   <div class="tt__main">Erase &amp; Restore</div>
                   <div class="tt__sub">Full wipe, required for DFU stuck devices and boot loop recovery</div>
                 </div>
                 <label class="toggle"><input type="checkbox" id="erase-toggle"><span
-                    class="toggle__track"></span></label>
-              </div>
-              <div id="newlib-row" style="display:flex;align-items:center;justify-content:space-between;padding:11px 16px">
-                <div>
-                  <div class="tt__main">64Bit Restore</div>
-                  <div class="tt__sub">Required for 64 bit devices</div>
-                </div>
-                <label class="toggle"><input type="checkbox" id="newlib-toggle"><span
                     class="toggle__track"></span></label>
               </div>
             </div>
@@ -3326,7 +3318,6 @@
       })
       await app.flashIpsw({
         filePath: selectedIpsw,
-        useNewLib: document.getElementById('newlib-toggle').checked,
         erase: document.getElementById('erase-toggle').checked,
       })
     }
@@ -4170,7 +4161,6 @@
 
     // ── Boot ───────────────────────────────────────────────────────────────────
     window.addEventListener('DOMContentLoaded', async () => {
-      if (!app.isWin) document.getElementById('newlib-row').style.display = 'none'
       document.getElementById(app.isWin ? 'pwndfu-unix' : 'pwndfu-win').style.display = 'none'
       if (app.isWin) document.querySelector('[data-panel="sshrd"]').style.display = 'none'
       // SSHRD Fun has no Windows binaries — repurpose that Quick Access slot
